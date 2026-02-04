@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reneilwe ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Trebuchet MS", sans-serif;
+    background: linear-gradient(180deg, #ff758c, #ff7eb3);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+.container {
+    background: white;
+    border-radius: 24px;
+    padding: 28px;
+    width: 92%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+
+h1 {
+    color: #ff2f68;
+    font-size: 26px;
+}
+
+p {
+    color: #333;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 26px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.next {
+    background: #ff2f68;
+    color: white;
+    margin-top: 20px;
+}
+
+#yesBtn {
+    background: #ff2f68;
+    color: white;
+}
+
+#noBtn {
+    background: #eee;
+    color: #333;
+    position: absolute;
+    transition: transform 0.15s;
+}
+
+.buttons {
+    margin-top: 30px;
+    position: relative;
+    height: 90px;
+}
+
+.hearts {
+    position: fixed;
+    bottom: -20px;
+    font-size: 22px;
+    animation: rise 5s linear infinite;
+}
+
+@keyframes rise {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+.shake {
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+    75% { transform: rotate(-6deg); }
+    100% { transform: rotate(0deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SECTION 1 -->
+<div class="section active">
+    <h1>Hey Reneilwe 💕</h1>
+    <p>
+        This page exists for one reason.  
+        You.  
+        Please read slowly.
+    </p>
+    <p>
+        Someone spent time thinking about every word here.  
+        Someone smiled while writing this.
+    </p>
+    <button class="next">Continue ❤️</button>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section">
+    <h1>A small confession 😌</h1>
+    <p>
+        You make normal days feel special.  
+        You make laughs louder.  
+        You make silence comfortable.
+    </p>
+    <p>
+        This is not random.  
+        This is intentional.
+    </p>
+    <button class="next">Keep going 💌</button>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section">
+    <h1>Important question ahead 👀</h1>
+    <p>
+        Before I ask it, understand this.
+    </p>
+    <p>
+        Saying no will not be easy.  
+        The button knows.
+    </p>
+    <button class="next">I am ready 😅</button>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section">
+    <h1>Reneilwe 💖</h1>
+    <p>
+        Will you be my Valentine?
+    </p>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes ❤️</button>
+        <button id="noBtn">No 🙈</button>
+    </div>
+</div>
+<!-- SECTION 5 -->
+<div class="section">
+    <h1>You chose YES 😍</h1>
+
+    <p>
+        Lowkirkuenly you could not say No 😌  
+        I mean who would say no to the BIG RULA?
+    </p>
+
+    <img class="gif" src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif" alt="funny love gif">
+
+    <p>
+        I knew it.  
+        Best answer possible ❤️
+    </p>
+</div>
+
+
+</div>
+
+<script>
+const sections = document.querySelectorAll(".section");
+const nextBtns = document.querySelectorAll(".next");
+let current = 0;
+
+nextBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+        sections[current].classList.remove("active");
+        current++;
+        sections[current].classList.add("active");
+    });
+});
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+let attempts = 0;
+
+if (noBtn) {
+    noBtn.addEventListener("mouseover", drama);
+    noBtn.addEventListener("click", drama);
+}
+
+function drama() {
+    attempts++;
+
+    const x = Math.random() * 500 - 250;
+    const y = Math.random() * 250 - 125;
+    const r = Math.random() * 360;
+
+    noBtn.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg)`;
+    noBtn.classList.add("shake");
+
+    setTimeout(() => noBtn.classList.remove("shake"), 400);
+
+    const lines = [
+        "Wait 😳",
+        "Think again 😏",
+        "That feels illegal 😂",
+        "You sure 😌",
+        "The answer is yes ❤️",
+        "Nice try 😅"
+    ];
+
+    noBtn.innerText = lines[Math.floor(Math.random() * lines.length)];
+
+    if (attempts > 7) {
+        noBtn.style.opacity = "0.1";
+        noBtn.style.pointerEvents = "none";
+        noBtn.innerText = "Unavailable 😌";
+    }
+}
+
+if (yesBtn) {
+    yesBtn.addEventListener("click", () => {
+        sections[current].classList.remove("active");
+        current++;
+        sections[current].classList.add("active");
+        startHearts();
+    });
+}
+
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("hearts");
+        heart.innerText = ["❤️","💖","💘","💕","😍"][Math.floor(Math.random() * 5)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
